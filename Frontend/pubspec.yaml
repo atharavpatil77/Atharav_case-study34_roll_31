@@ -1,0 +1,37 @@
+name: weather_forecast_app
+description: A clean and modern Weather Forecast Flutter application with real-time data from OpenWeatherMap.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP client for REST API calls
+  http: ^1.2.0
+
+  # Date / time formatting (e.g. "Monday, 13 Mar 2026")
+  intl: ^0.19.0
+
+  # State management using ChangeNotifier + Provider
+  provider: ^6.1.2
+
+  # iOS-style icons (standard Flutter dependency)
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  # ── Local asset icons ────────────────────────────────────────────────────────
+  # See assets/icons/README.md for the required filenames.
+  # The app falls back to network icons if local PNGs are absent.
+  assets:
+    - assets/icons/

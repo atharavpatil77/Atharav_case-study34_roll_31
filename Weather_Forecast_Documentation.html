@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Forecast App – Project Documentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Calibri:wght@400;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+      font-size: 12pt;
+      color: #1a1a1a;
+      background: #d0d0d0;
+      padding: 40px 20px;
+    }
+
+    .page {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 40px auto;
+      padding: 25mm 25mm 25mm 30mm;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    }
+
+    /* ── Cover Page ── */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 240mm;
+      text-align: center;
+    }
+    .cover .institution {
+      font-size: 13pt;
+      font-weight: 600;
+      color: #1a237e;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #1a237e;
+      padding-bottom: 8px;
+      width: 100%;
+    }
+    .cover .course {
+      font-size: 11pt;
+      color: #444;
+      margin-bottom: 40px;
+    }
+    .cover .doc-title {
+      font-size: 26pt;
+      font-weight: 700;
+      color: #1565C0;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .cover .subtitle {
+      font-size: 13pt;
+      color: #1a237e;
+      margin-bottom: 50px;
+    }
+    .cover .badge {
+      background: #1565C0;
+      color: #fff;
+      padding: 8px 28px;
+      border-radius: 4px;
+      font-size: 11pt;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 60px;
+    }
+    .cover-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+    }
+    .cover-table td {
+      padding: 7px 12px;
+      border: 1px solid #c5cae9;
+    }
+    .cover-table td:first-child {
+      background: #e8eaf6;
+      font-weight: 600;
+      color: #1a237e;
+      width: 35%;
+    }
+
+    /* ── General Typography ── */
+    h1 {
+      font-size: 18pt;
+      color: #1565C0;
+      font-weight: 700;
+      margin: 28px 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 2.5px solid #1565C0;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #1a237e;
+      font-weight: 700;
+      margin: 22px 0 8px 0;
+    }
+    h3 {
+      font-size: 11.5pt;
+      color: #283593;
+      font-weight: 700;
+      margin: 16px 0 6px 0;
+    }
+    p {
+      font-size: 11pt;
+      line-height: 1.7;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+    ul, ol {
+      font-size: 11pt;
+      line-height: 1.8;
+      margin: 6px 0 12px 24px;
+    }
+    li { margin-bottom: 3px; }
+
+    /* ── Section number badge ── */
+    .section-num {
+      display: inline-block;
+      background: #1565C0;
+      color: #fff;
+      font-size: 10pt;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      text-align: center;
+      line-height: 24px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 10.5pt;
+    }
+    thead tr {
+      background: #1565C0;
+      color: #ffffff;
+    }
+    thead th {
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) { background: #e8eaf6; }
+    tbody tr:hover { background: #c5cae9; }
+    tbody td {
+      padding: 8px 12px;
+      border: 1px solid #c5cae9;
+    }
+    tbody td:first-child { font-weight: 600; color: #1a237e; }
+
+    /* ── Code / monospace blocks ── */
+    pre {
+      background: #f4f6fb;
+      border-left: 4px solid #1565C0;
+      border-radius: 4px;
+      padding: 14px 16px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 9.5pt;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 12px 0 18px 0;
+      color: #1a1a1a;
+    }
+
+    /* ── Info / highlight box ── */
+    .info-box {
+      background: #e3f2fd;
+      border-left: 5px solid #1565C0;
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 10.5pt;
+      color: #0d47a1;
+    }
+
+    /* ── Status badges ── */
+    .badge-done {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 9.5pt;
+      font-weight: 600;
+    }
+
+    /* ── Page break ── */
+    .page-break { page-break-after: always; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 40px;
+      border-top: 1px solid #c5cae9;
+      padding-top: 8px;
+      font-size: 9pt;
+      color: #888;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ── TOC ── */
+    .toc-entry {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dotted #c5cae9;
+      font-size: 11pt;
+    }
+    .toc-entry a { color: #1565C0; text-decoration: none; }
+    .toc-page { color: #555; font-size: 10pt; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; margin: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 1 — COVER
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div class="institution">Mobile Application Development</div>
+    <div class="course">Flutter Framework &nbsp;|&nbsp; Case Study Assignment</div>
+
+    <div style="margin:40px 0;">
+      <div class="doc-title">Weather Forecast</div>
+      <div class="doc-title" style="font-size:20pt; color:#283593;">Mobile Application</div>
+      <div class="subtitle">Project Documentation &amp; Summary Report</div>
+    </div>
+
+    <div class="badge">Flutter &nbsp;+&nbsp; OpenWeatherMap API</div>
+
+    <table class="cover-table">
+      <tr><td>Project Name</td><td>Weather Forecast App</td></tr>
+      <tr><td>Technology</td><td>Flutter (Dart) — Material 3</td></tr>
+      <tr><td>API Integration</td><td>OpenWeatherMap REST API</td></tr>
+      <tr><td>State Management</td><td>Provider (ChangeNotifier)</td></tr>
+      <tr><td>Date</td><td>March 13, 2026</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    <span>Weather Forecast App — Project Documentation</span>
+    <span>Page 1</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 2 — TABLE OF CONTENTS
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <h1>Table of Contents</h1>
+  <br/>
+  <div class="toc-entry"><a href="#s1">1. Problem Understanding</a><span class="toc-page">3</span></div>
+  <div class="toc-entry"><a href="#s2">2. Application Design</a><span class="toc-page">3</span></div>
+  <div class="toc-entry" style="padding-left:20px;"><a href="#s2a">&nbsp;&nbsp; 2.1 UI Layout</a><span class="toc-page">3</span></div>
+  <div class="toc-entry" style="padding-left:20px;"><a href="#s2b">&nbsp;&nbsp; 2.2 Navigation Flow</a><span class="toc-page">4</span></div>
+  <div class="toc-entry" style="padding-left:20px;"><a href="#s2c">&nbsp;&nbsp; 2.3 Dynamic Theming</a><span class="toc-page">4</span></div>
+  <div class="toc-entry"><a href="#s3">3. Implementation</a><span class="toc-page">5</span></div>
+  <div class="toc-entry" style="padding-left:20px;"><a href="#s3a">&nbsp;&nbsp; 3.1 Tech Stack</a><span class="toc-page">5</span></div>
+  <div class="toc-entry" style="padding-left:20px;"><a href="#s3b">&nbsp;&nbsp; 3.2 Project Structure</a><span class="toc-page">5</span></div>
+  <div class="toc-entry" style="padding-left:20px;"><a href="#s3c">&nbsp;&nbsp; 3.3 Key Features</a><span class="toc-page">6</span></div>
+  <div class="toc-entry" style="padding-left:20px;"><a href="#s3d">&nbsp;&nbsp; 3.4 State Management Flow</a><span class="toc-page">7</span></div>
+  <div class="toc-entry"><a href="#s4">4. Screenshots / Demonstration</a><span class="toc-page">7</span></div>
+  <div class="toc-entry"><a href="#s5">5. Documentation — Application Workflow</a><span class="toc-page">8</span></div>
+  <div class="toc-entry" style="padding-left:20px;"><a href="#s5a">&nbsp;&nbsp; 5.1 Application Workflow</a><span class="toc-page">8</span></div>
+  <div class="toc-entry" style="padding-left:20px;"><a href="#s5b">&nbsp;&nbsp; 5.2 Features Summary</a><span class="toc-page">9</span></div>
+
+  <div class="footer">
+    <span>Weather Forecast App — Project Documentation</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 3 — SECTIONS 1 & 2
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- SECTION 1 -->
+  <h1 id="s1"><span class="section-num">1</span> Problem Understanding</h1>
+
+  <h2>Case Study: Real-Time Weather Forecast Mobile Application</h2>
+
+  <h3>Objective</h3>
+  <p>
+    The objective of this project is to design and develop a fully functional mobile application
+    that provides users with accurate, real-time weather information for any city in the world.
+    The application addresses the everyday need for quick access to current weather conditions
+    and short-term forecasts through a clean, intuitive user interface.
+  </p>
+
+  <h3>Problem Statement</h3>
+  <p>
+    Users require a reliable, visually appealing, and responsive tool to check live weather
+    conditions including temperature, humidity, wind speed, and a 5-day forecast for any
+    location globally. The application must handle connectivity issues and invalid inputs
+    gracefully while delivering a smooth user experience.
+  </p>
+
+  <h3>Solution</h3>
+  <p>
+    The solution is a Flutter-based mobile application that integrates with the OpenWeatherMap
+    REST API. It employs the Provider pattern for reactive state management and presents all
+    weather information in a single, well-organised scrollable screen with dynamic visuals
+    that change based on real-time weather conditions.
+  </p>
+
+  <div class="info-box">
+    <strong>Key Outcome:</strong> A working Flutter app that fetches, parses, and displays live
+    weather data with full error handling, dynamic theming, and a 5-day forecast — demonstrating
+    API integration, clean architecture, and responsive UI design.
+  </div>
+
+  <br/>
+
+  <!-- SECTION 2 -->
+  <h1 id="s2"><span class="section-num">2</span> Application Design</h1>
+
+  <h2 id="s2a">2.1 UI Layout</h2>
+  <p>
+    The application follows a <strong>single-screen design</strong> using a vertically
+    scrollable <code>CustomScrollView</code>. All content is presented on one screen
+    to keep navigation simple and the experience fluid.
+  </p>
+
+  <pre>
+┌──────────────────────────────────────────────┐
+│  AppBar: "Weather Forecast"                  │
+│  Subtitle: Friday, 13 Mar 2026   [↻ Refresh] │
+├──────────────────────────────────────────────┤
+│  🔍  Search Bar  [ Enter city name... ]      │
+├──────────────────────────────────────────────┤
+│                                              │
+│       Current Weather Card                   │
+│   London, GB         ☀️  (weather icon)      │
+│             27°C                             │
+│     Clear sky · Feels like 25°C              │
+│         Min 22°C  /  Max 30°C                │
+│                                              │
+├──────────────────────────────────────────────┤
+│  Weather Detail Row                          │
+│  [💧 72%] [🌬 14 km/h NE] [👁 10km] [📊 1013]│
+│  Humidity   Wind Speed    Visibility Pressure│
+├──────────────────────────────────────────────┤
+│  5-Day Forecast                              │
+│  Fri   Sat   Sun   Mon   Tue   Wed           │
+│  ☀️    ⛅    🌧️    🌥️    ☀️    ⛅           │
+│  27°  25°   20°   22°   28°   24°            │
+├──────────────────────────────────────────────┤
+│     Data provided by OpenWeatherMap          │
+└──────────────────────────────────────────────┘
+  </pre>
+
+  <div class="footer">
+    <span>Weather Forecast App — Project Documentation</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 4 — SECTIONS 2.2, 2.3
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2 id="s2b">2.2 Navigation Flow</h2>
+  <p>
+    The application uses a <strong>single-screen architecture</strong> — no multi-screen
+    navigation is required. The entire user journey takes place on <code>HomeScreen</code>.
+  </p>
+
+  <pre>
+App Launch
+    │
+    ▼
+HomeScreen loads
+    │
+    ▼
+WeatherProvider.fetchWeather("London")  ← auto-load default city
+    │
+    ├──► [loading]  →  CircularProgressIndicator
+    │
+    ├──► [loaded]   →  CurrentWeatherCard
+    │                   WeatherDetailRow
+    │                   WeeklyForecastCard
+    │
+    └──► [error]    →  ErrorDisplayWidget  →  [Retry Button]
+                                                    │
+                                               fetchWeather()
+  </pre>
+
+  <ul>
+    <li>User types a city in the <strong>Search Bar</strong> → triggers <code>provider.fetchWeather(city)</code></li>
+    <li>UI transitions through states: <code>initial → loading → loaded / error</code></li>
+    <li><strong>Pull-to-refresh</strong> gesture re-fetches data for the currently displayed city</li>
+    <li><strong>Refresh icon</strong> in the AppBar re-loads the current city on tap</li>
+    <li>Error state displays a friendly message with a <strong>Retry</strong> button</li>
+  </ul>
+
+  <br/>
+
+  <h2 id="s2c">2.3 Dynamic Theming</h2>
+  <p>
+    The background gradient animates and changes automatically to reflect the current
+    weather condition, giving the app a visually rich and contextual feel.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Weather Condition</th>
+        <th>Gradient Colors</th>
+        <th>Visual Mood</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Clear</td><td>#1565C0 → #42A5F5</td><td>Deep blue to light sky blue</td></tr>
+      <tr><td>Clouds</td><td>#455A64 → #90A4AE</td><td>Slate grey to silver</td></tr>
+      <tr><td>Rain / Drizzle</td><td>#1A237E → #5C6BC0</td><td>Dark indigo to medium indigo</td></tr>
+      <tr><td>Thunderstorm</td><td>#212121 → #4A148C</td><td>Near-black to dark purple</td></tr>
+      <tr><td>Snow</td><td>#78909C → #B0BEC5</td><td>Blue-grey to light grey</td></tr>
+      <tr><td>Mist / Fog / Haze</td><td>#546E7A → #90A4AE</td><td>Dark teal to silver</td></tr>
+    </tbody>
+  </table>
+
+  <div class="info-box">
+    The gradient transition uses Flutter's <strong>AnimatedContainer</strong> with a
+    700ms duration, creating a smooth animated shift between weather conditions.
+    The status bar is set to transparent so the gradient visually extends to the top of the screen.
+  </div>
+
+  <div class="footer">
+    <span>Weather Forecast App — Project Documentation</span>
+    <span>Page 4</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 5 — SECTION 3: IMPLEMENTATION
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <h1 id="s3"><span class="section-num">3</span> Implementation</h1>
+
+  <h2 id="s3a">3.1 Tech Stack</h2>
+
+  <table>
+    <thead>
+      <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Frontend Framework</td><td>Flutter (Dart)</td><td>Cross-platform mobile UI</td></tr>
+      <tr><td>Design System</td><td>Material 3 (Dark Theme)</td><td>UI components &amp; theming</td></tr>
+      <tr><td>State Management</td><td>Provider 6.x (ChangeNotifier)</td><td>Reactive UI state</td></tr>
+      <tr><td>HTTP Client</td><td>http ^1.2.0</td><td>REST API calls</td></tr>
+      <tr><td>Date Formatting</td><td>intl ^0.19.0</td><td>Formatted date display</td></tr>
+      <tr><td>Weather Data API</td><td>OpenWeatherMap REST API</td><td>Live weather &amp; forecast</td></tr>
+      <tr><td>Optional Backend</td><td>Node.js Proxy (localhost:4569)</td><td>API key security layer</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s3b">3.2 Project Structure</h2>
+  <p>The project follows a clean, feature-layered architecture separating concerns across
+  models, services, providers, screens, and widgets:</p>
+
+  <pre>
+lib/
+├── main.dart                      ← App entry, theme, Provider injection
+│
+├── models/
+│   ├── weather_model.dart         ← WeatherData (current conditions)
+│   └── forecast_model.dart        ← ForecastData (5-day forecast)
+│
+├── providers/
+│   └── weather_provider.dart      ← WeatherProvider (state machine)
+│
+├── screens/
+│   └── home_screen.dart           ← Single HomeScreen
+│
+├── services/
+│   └── weather_service.dart       ← HTTP calls + error handling
+│
+├── utils/
+│   └── constants.dart             ← API keys, URLs, icon/colour mapping
+│
+└── widgets/
+    ├── current_weather_card.dart  ← Hero temperature card
+    ├── weather_detail_row.dart    ← Humidity / Wind / Visibility / Pressure
+    ├── weekly_forecast_card.dart  ← 5-day forecast list
+    ├── forecast_item_card.dart    ← Single day forecast tile
+    ├── weather_search_bar.dart    ← City search input field
+    ├── weather_icon_widget.dart   ← Icon (local asset + network fallback)
+    ├── weather_detail_tile.dart   ← Individual metric tile
+    └── error_display_widget.dart  ← Error message + Retry button
+  </pre>
+
+  <div class="footer">
+    <span>Weather Forecast App — Project Documentation</span>
+    <span>Page 5</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 6 — SECTION 3.3, 3.4
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2 id="s3c">3.3 Key Features Implemented</h2>
+
+  <ol>
+    <li>
+      <strong>City Search</strong> — Users type any city name into the search bar;
+      weather is fetched on form submission.
+    </li>
+    <li>
+      <strong>Current Weather Display</strong> — Shows temperature, feels-like temperature,
+      min/max temperature, weather condition label, and a weather icon.
+    </li>
+    <li>
+      <strong>Weather Detail Metrics</strong> — Four tiles displaying Humidity (%),
+      Wind Speed (km/h) with cardinal direction, Visibility (km), and Pressure (hPa).
+    </li>
+    <li>
+      <strong>5-Day Forecast</strong> — Horizontal scrollable daily forecast cards
+      using the OpenWeatherMap 5-day/3-hour forecast endpoint.
+    </li>
+    <li>
+      <strong>Dynamic Animated Background</strong> — Background gradient transitions
+      smoothly (700ms) based on the current weather condition.
+    </li>
+    <li>
+      <strong>Pull-to-Refresh</strong> — Swipe-down gesture re-fetches weather data
+      for the currently displayed city.
+    </li>
+    <li>
+      <strong>Comprehensive Error Handling</strong> — Six distinct error types with
+      user-friendly messages: city not found, invalid API key, rate limit exceeded,
+      no internet connection, request timeout, and server errors.
+    </li>
+    <li>
+      <strong>Local Icon Assets with Network Fallback</strong> — Weather icons are
+      loaded from local PNG assets; falls back to OpenWeatherMap CDN if asset is unavailable.
+    </li>
+    <li>
+      <strong>Dual API Mode</strong> — Can call OpenWeatherMap directly (Direct Mode)
+      or route through a Node.js backend proxy (Backend Mode) for API key security.
+    </li>
+    <li>
+      <strong>Portrait Orientation Lock</strong> — Orientation locked to portrait for
+      a consistent, intentional layout.
+    </li>
+    <li>
+      <strong>Transparent Status Bar</strong> — System status bar is transparent,
+      allowing the gradient to bleed to the very top of the screen.
+    </li>
+    <li>
+      <strong>Dark Material 3 Theme</strong> — Consistent dark theme with a custom
+      colour scheme seeded from deep blue (#1565C0).
+    </li>
+  </ol>
+
+  <h2 id="s3d">3.4 State Management Flow</h2>
+  <p>
+    The application uses the <strong>Provider</strong> package with a
+    <code>ChangeNotifier</code>-based <code>WeatherProvider</code> that acts as a
+    state machine with four statuses:
+  </p>
+
+  <pre>
+WeatherProvider (ChangeNotifier)
+    │
+    ├── status: WeatherStatus
+    │       initial  →  loading  →  loaded
+    │                         └→  error
+    │
+    ├── currentWeather: WeatherData?     ← parsed current conditions
+    ├── forecast:       ForecastData?    ← parsed 5-day forecast
+    ├── errorMessage:   String           ← user-friendly error text
+    └── currentCity:    String           ← last searched city
+
+WeatherService (HTTP Layer)
+    ├── getCurrentWeather(city)  ─┐
+    └── getForecast(city)        ─┴─► Future.wait([...]) concurrent calls
+  </pre>
+
+  <div class="info-box">
+    Both API calls (<code>getCurrentWeather</code> and <code>getForecast</code>) are
+    fired <strong>concurrently</strong> using <code>Future.wait</code>, minimising
+    total loading time to a single network round-trip.
+  </div>
+
+  <div class="footer">
+    <span>Weather Forecast App — Project Documentation</span>
+    <span>Page 6</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 7 — SECTION 4: SCREENSHOTS
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <h1 id="s4"><span class="section-num">4</span> Screenshots / Demonstration</h1>
+  <p>
+    The following table describes each application state and its corresponding screen,
+    demonstrating the full functionality of the application:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Screen / State</th>
+        <th>Description</th>
+        <th>Triggered By</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Loading State</td>
+        <td>Circular white progress indicator centered on the gradient background with "Fetching weather data..." label</td>
+        <td>App launch / city search / refresh</td>
+      </tr>
+      <tr>
+        <td>Loaded — Clear Weather</td>
+        <td>Deep-blue gradient background; large temperature display; "Clear sky" condition; humidity/wind/visibility/pressure tiles; 5-day forecast</td>
+        <td>Successful API response for clear condition</td>
+      </tr>
+      <tr>
+        <td>Loaded — Rainy Weather</td>
+        <td>Indigo gradient; rain icon; updated metrics reflecting rain conditions</td>
+        <td>Successful API response for rain condition</td>
+      </tr>
+      <tr>
+        <td>City Search</td>
+        <td>User taps search bar, types a city name (e.g., "Mumbai"), submits; UI transitions to loading and then displays new city data</td>
+        <td>Text input + form submit</td>
+      </tr>
+      <tr>
+        <td>Error — City Not Found</td>
+        <td>Error icon with message: <em>"City 'xyz' was not found. Please check the spelling."</em> and a <strong>Retry</strong> button</td>
+        <td>Invalid city name entered</td>
+      </tr>
+      <tr>
+        <td>Error — No Internet</td>
+        <td>Error message: <em>"No internet connection. Please check your network settings."</em></td>
+        <td>Device offline</td>
+      </tr>
+      <tr>
+        <td>Pull-to-Refresh</td>
+        <td>Swipe down on the scroll view triggers a refresh indicator and re-fetches current city data</td>
+        <td>User swipe gesture</td>
+      </tr>
+      <tr>
+        <td>AppBar Refresh</td>
+        <td>Refresh icon in AppBar animates (rotates) during loading; disabled while a request is in flight</td>
+        <td>Tap refresh icon</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info-box">
+    <strong>Note for Submission:</strong> Attach actual device/emulator screenshots
+    alongside this table. Screenshots should be captured on an Android or iOS device/emulator
+    showing each of the states listed above.
+  </div>
+
+  <div class="footer">
+    <span>Weather Forecast App — Project Documentation</span>
+    <span>Page 7</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 8 — SECTION 5: DOCUMENTATION & WORKFLOW
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <h1 id="s5"><span class="section-num">5</span> Documentation — Application Workflow &amp; Features</h1>
+
+  <h2 id="s5a">5.1 Application Workflow</h2>
+  <p>
+    The following step-by-step workflow describes how the application operates from
+    launch to displaying weather data:
+  </p>
+
+  <ol>
+    <li>
+      <strong>App Launch</strong> — <code>main.dart</code> initialises the Flutter binding,
+      locks the orientation to portrait, applies a transparent status bar overlay, and wraps
+      the widget tree with a <code>ChangeNotifierProvider</code> supplying a
+      <code>WeatherProvider</code> instance.
+    </li>
+    <li>
+      <strong>Auto-load Default City</strong> — The <code>WeatherProvider</code> constructor
+      immediately calls <code>fetchWeather("London")</code>, ensuring the app displays
+      data on first launch without requiring user interaction.
+    </li>
+    <li>
+      <strong>User Search</strong> — The <code>WeatherSearchBar</code> widget captures a
+      city name from the user and calls <code>provider.fetchWeather(city)</code> on submission.
+    </li>
+    <li>
+      <strong>Concurrent API Calls</strong> — <code>WeatherService</code> fires both
+      <code>getCurrentWeather(city)</code> and <code>getForecast(city)</code> simultaneously
+      using <code>Future.wait</code>, reducing total wait time to a single network round-trip.
+    </li>
+    <li>
+      <strong>Data Parsing</strong> — Responses are deserialized into typed Dart model objects:
+      <code>WeatherData</code> (current conditions) and <code>ForecastData</code> (5-day forecast).
+      Both models support direct OpenWeatherMap JSON and backend-formatted JSON.
+    </li>
+    <li>
+      <strong>State Notification</strong> — <code>WeatherProvider</code> updates its
+      <code>status</code> to <code>loaded</code> (or <code>error</code>) and calls
+      <code>notifyListeners()</code>. The <code>Consumer&lt;WeatherProvider&gt;</code>
+      in <code>HomeScreen</code> rebuilds the relevant part of the widget tree.
+    </li>
+    <li>
+      <strong>Animated UI Update</strong> — The background gradient smoothly animates
+      to the colours corresponding to the new weather condition; the refresh icon stops rotating.
+    </li>
+    <li>
+      <strong>Error Recovery</strong> — Any exception from the service layer is caught,
+      translated into a user-friendly string, and stored in <code>errorMessage</code>.
+      The <code>ErrorDisplayWidget</code> renders this message alongside a Retry button
+      that re-calls <code>fetchWeather</code> for the last city.
+    </li>
+  </ol>
+
+  <div class="footer">
+    <span>Weather Forecast App — Project Documentation</span>
+    <span>Page 8</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 9 — SECTION 5.2: FEATURES SUMMARY
+═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2 id="s5b">5.2 Features Summary</h2>
+  <p>
+    The table below provides a consolidated overview of all features implemented in
+    the Weather Forecast application:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Feature</th>
+        <th>Description</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Real-time Current Weather</td>
+        <td>Temperature, feels-like, min/max, condition, icon — fetched live from API</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>5-Day Weather Forecast</td>
+        <td>Daily forecast cards using the OWM 5-day/3-hour endpoint (40 data points)</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>City Search</td>
+        <td>Search any city globally by name via a styled search bar</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Dynamic Gradient Background</td>
+        <td>Animated background colour changes to match current weather condition</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Weather Detail Metrics</td>
+        <td>Humidity, Wind Speed &amp; Direction, Visibility, Atmospheric Pressure</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Pull-to-Refresh</td>
+        <td>Swipe-down gesture to refresh weather data for the current city</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Error Handling (6 types)</td>
+        <td>City not found, invalid API key, rate limit, no internet, timeout, server error</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Local Icon Assets</td>
+        <td>Weather icons loaded from local PNG assets with OWM CDN fallback</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>Dual API Mode</td>
+        <td>Supports direct OWM calls or Node.js backend proxy (configurable via flag)</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>Provider State Management</td>
+        <td>Clean ChangeNotifier-based state machine with 4 states</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td>Portrait Orientation Lock</td>
+        <td>Screen locked to portrait for a consistent UI layout</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td>Dark Material 3 Theme</td>
+        <td>App-wide dark theme seeded from deep blue with consistent typography</td>
+        <td><span class="badge-done">Implemented</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br/>
+
+  <h2>Conclusion</h2>
+  <p>
+    The Weather Forecast Flutter application successfully demonstrates the integration of
+    a real-time third-party REST API within a well-structured Flutter project. It applies
+    the Provider state management pattern to cleanly separate business logic from the UI
+    layer, uses a modular widget architecture for maintainability, and delivers a polished
+    user experience through dynamic theming, smooth animations, and robust error handling.
+  </p>
+  <p>
+    All required deliverables — problem understanding, application design, implementation,
+    demonstration, and documentation — have been addressed in this report.
+  </p>
+
+  <div class="info-box">
+    <strong>API Reference:</strong> OpenWeatherMap — <code>https://openweathermap.org/api</code><br/>
+    <strong>Framework:</strong> Flutter — <code>https://flutter.dev</code><br/>
+    <strong>State Management:</strong> Provider package — <code>https://pub.dev/packages/provider</code>
+  </div>
+
+  <div class="footer">
+    <span>Weather Forecast App — Project Documentation</span>
+    <span>Page 9</span>
+  </div>
+</div>
+
+</body>
+</html>
